@@ -1,214 +1,143 @@
-:root {
-    --bg-fundo: #061121;
-    --bg-card: #0b1a30;
-    --border-card: #162a4a;
-    --texto-principal: #ffffff;
-    --texto-secundario: #8ba2c0;
-    --verde-frente: #00b87c;
-    --azul-re: #1c3353;
-    --vermelho-emergencia: #ef4444;
-    --azul-slider: #2563eb;
-}
+.hero-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 18px;
+        color: #ffffff;
+        padding: 32px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+        border: 1px solid #334155;
+        margin-bottom: 24px;
+    }
 
-body {
-    font-family: 'Urbanist', sans-serif;
-    background-color: var(--bg-fundo);
-    color: var(--texto-principal);
-    scroll-behavior: smooth;
-    margin: 0;
-    padding: 0;
-}
+    .hero-title {
+        font-size: 1.85rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
 
-/* NAVBAR */
-.navbar-custom {
-    background-color: var(--bg-fundo);
-    border-bottom: 1px solid var(--border-card);
-    padding: 14px 24px;
-}
+    .card-metric {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 24px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .card-metric:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
 
-.nav-link-custom {
-    color: var(--texto-principal) !important;
-    font-size: 1.1rem;
-    transition: color 0.2s;
-    cursor: pointer;
-    text-decoration: none;
-}
+    .metric-icon-box {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
 
-.nav-link-custom:hover {
-    color: #3b82f6 !important;
-}
+    .metric-number {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.1;
+    }
 
-/* CARDS DO PAINEL */
-.dashboard-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-card);
-    border-radius: 14px;
-    padding: 22px;
-    height: 100%;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-}
+    .metric-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #64748b;
+    }
 
-.card-title-custom {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--texto-principal);
-    margin-bottom: 18px;
-}
+    .card-admin-module {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 24px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .card-admin-module:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
 
-/* SLIDER DE VELOCIDADE */
-.range-slider-custom {
-    width: 100%;
-    height: 8px;
-    background: #162947;
-    border-radius: 4px;
-    outline: none;
-    accent-color: #3b82f6;
-    cursor: pointer;
-}
+    .table-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+    }
 
-.speed-value {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--texto-principal);
-}
+      :root {
+            --primary-navy: #0F2C59;
+            --accent-green: #198754;
+            --bg-light: #F8F9FA;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; }
+        .hero-section { background: linear-gradient(135deg, #0F2C59 0%, #1E40AF 100%); color: white; padding: 90px 0; }
+        .feature-icon { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
 
-/* BOTÕES DE SENTIDO */
-.btn-frente-style {
-    background-color: var(--verde-frente);
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 12px;
-    font-weight: 600;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.2s ease;
-}
+            :root {
+            --nav-bg: #0f172a;
+            --nav-hover: #1e293b;
+            --accent-blue: #38bdf8;
+            --body-bg: #f1f5f9;
+        }
 
-.btn-re-style {
-    background-color: var(--azul-re);
-    color: var(--texto-principal);
-    border: none;
-    border-radius: 10px;
-    padding: 12px;
-    font-weight: 600;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.2s ease;
-}
+        body {
+            background-color: var(--body-bg);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-.btn-frente-style.desativado {
-    background-color: var(--azul-re);
-    opacity: 0.7;
-}
+        .navbar-ferrorama {
+            background-color: var(--nav-bg) !important;
+            border-bottom: 2px solid #1e293b;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
 
-.btn-re-style.ativado {
-    background-color: #2563eb;
-}
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--accent-blue) !important;
+            letter-spacing: -0.5px;
+        }
 
-/* BOTÃO PARADA DE EMERGÊNCIA */
-.btn-emergencia-custom {
-    background-color: var(--vermelho-emergencia);
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 14px;
-    font-weight: 700;
-    width: 100%;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
-    transition: all 0.2s ease;
-}
+        .nav-link {
+            color: #94a3b8 !important;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
 
-.btn-emergencia-custom:hover {
-    background-color: #dc2626;
-}
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff !important;
+            background-color: var(--nav-hover);
+        }
 
-.btn-emergencia-custom.ativo {
-    animation: piscar-emergencia 0.8s infinite alternate;
-}
+        .user-badge {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 30px;
+        }
 
-@keyframes piscar-emergencia {
-    from { background-color: var(--vermelho-emergencia); box-shadow: 0 0 8px var(--vermelho-emergencia); }
-    to { background-color: #991b1b; box-shadow: 0 0 22px var(--vermelho-emergencia); }
-}
-
-/* LEGENDA DO MAPA DA PISTA */
-.legend-box {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.legend-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.85rem;
-    color: #d1d5db;
-}
-
-.icon-locomotiva {
-    width: 16px;
-    height: 10px;
-    background-color: var(--vermelho-emergencia);
-    border-radius: 2px;
-}
-
-.dot-green-icon {
-    width: 12px;
-    height: 12px;
-    background-color: #10b981;
-    border-radius: 50%;
-}
-
-.dot-grey-icon {
-    width: 12px;
-    height: 12px;
-    background-color: #64748b;
-    border-radius: 50%;
-}
-
-.dot-blue-icon {
-    width: 12px;
-    height: 12px;
-    background-color: #3b82f6;
-    border-radius: 50%;
-}
-
-/* STATUS DO SISTEMA */
-.status-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.status-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.9rem;
-    color: var(--texto-principal);
-}
-
-/* POSIÇÃO DA LOCOMOTIVA */
-.posicao-box {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.train-icon-large {
-    font-size: 2rem;
-    color: #64748b;
-}
+        .content-container {
+            flex: 1;
+            padding: 32px 0;
+        }

@@ -6,16 +6,7 @@
     <title>M-E Ferrovias — Sistema Inteligente de Gestão Ferroviária</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-navy: #0F2C59;
-            --accent-green: #198754;
-            --bg-light: #F8F9FA;
-        }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; }
-        .hero-section { background: linear-gradient(135deg, #0F2C59 0%, #1E40AF 100%); color: white; padding: 90px 0; }
-        .feature-icon { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -34,8 +25,6 @@
                     <h1 class="display-4 fw-bold mb-3">Monitoramento e Gestão Ferroviária em Tempo Real</h1>
                     <p class="lead mb-4 opacity-75">O M-E Ferrovias integra controle de frota, rastreamento de rotas e sensores de velocidade e presença para elevar a eficiência e segurança operacional.</p>
                     <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
-                        <a href="tela-login.php" class="btn btn-warning btn-lg fw-bold px-4 rounded-3 text-dark">Entrar na Plataforma</a>
-                        <a href="#funcionalidades" class="btn btn-outline-light btn-lg px-4 rounded-3">Saiba Mais</a>
                     </div>
                 </div>
                 <div class="col-lg-5 mt-5 mt-lg-0 text-center">
