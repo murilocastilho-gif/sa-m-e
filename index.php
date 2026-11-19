@@ -1,4 +1,4 @@
 <?php
-header("Location: Telas/tela-login.php");
+header("Location: Telas/apresentacao.php");
 exit;
 ?>
