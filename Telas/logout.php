@@ -20,6 +20,6 @@ if (ini_get("session.use_cookies")) {
 
 session_destroy();
 
-header('Location: tela-login.php');
+header('Location: apresentacao.php');
 exit();
 ?>
