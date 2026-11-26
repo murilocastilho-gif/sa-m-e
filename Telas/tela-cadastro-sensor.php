@@ -1,20 +1,22 @@
 <?php
+//essa parte aqui serve para a gente iniciar uma sessão
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
+//aqui colocamos duas travas de segurança.
+//a sessão id usuario, serve para verificar se está logado como usuario, se não, é redirecionado para a tela de login
 if (!isset($_SESSION['id_usuario']) || empty($_SESSION['id_usuario'])) {
     header('Location: tela-login.php');
     exit();
 }
-
+//a sessão perfil, serve para verificar se o usuario tem perfil de administrador, para evitar que um usuario comum tente acessar tela de administrador por meio da url ou voltando a pagína. 
 if (!isset($_SESSION['perfil']) || strcasecmp($_SESSION['perfil'], 'Administrador') !== 0) {
     header('Location: tela-home.php');
     exit();
 }
-
+//aqui a gente faz a conexao do php com o banco por meio do dir, ele serve para pegar o caminho correto da pasta e evitar um erro de diretorio
 require_once __DIR__ . '/conexao.php';
-
+//aqui a gente faz uma verificação defensiva  para garantir instancia "$conexao" seja uma instancia valida do "mysqli", apo´s isso inicializamos as variveis vazias do formulari, alem da flag "$modo edição", porque esssa mesma tela serve para cadastrar os sensores e editar.
 if (!isset($conexao) || !($conexao instanceof mysqli)) {
     if (isset($conn) && $conn instanceof mysqli) {
         $conexao = $conn;
@@ -24,7 +26,7 @@ if (!isset($conexao) || !($conexao instanceof mysqli)) {
         $conexao = @new mysqli('localhost', 'root', '', 'ferrorama');
     }
 }
-
+//nessa parte aqui temos a aba de sensores
 $id_sensor = null;
 $nome_sensor = '';
 $identificacao = '';
@@ -33,7 +35,7 @@ $localizacao = '';
 $status = 'Ativo';
 $modoEdicao = false;
 $erro = '';
-
+//aqui usamos as prepare instamentes como "conexao prepare" "bind_param" "id_sensor" para buscar os dados no banco contra sql injection, ai depois de verificar ele muda o modo de edição de "false" para "true"
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $id_sensor = (int)$_GET['id'];
     $stmt = $conexao->prepare("SELECT * FROM sensores WHERE id_sensor = ? LIMIT 1");
@@ -53,7 +55,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $stmt->close();
     }
 }
-
+// quando um usuario clicar em salvar, usamos "trim" para limpar os campos. mas primeiro verificamos no back-end se os campos obrigatorios não estão vazios. depois decidimos a query usando "prepare statementes" se existir um "$id_sensor" executamos um updat para atualizar os dados do sensor. se não tiver, executamos o "INSERT INTO sensores" para criar o sensor. se der certo rerdirecionamos para a tela lista sensores"
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id_sensor = !empty($_POST['id_sensor']) ? (int)$_POST['id_sensor'] : null;
     $nome_sensor = trim($_POST['nome_sensor'] ?? '');
@@ -100,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
+//depois de importar o "cabeçalho" usamos o bootstrap 5(row,md-6,8,4) dentro de um card com um cabecalho amarelo(bg-warning), se houver erro de validação exibimos "alert danger" com "htmlspecialchars" para evitar um ataque.
 require_once __DIR__ . '/cabecalho.php';
 ?>
 
@@ -120,7 +122,7 @@ require_once __DIR__ . '/cabecalho.php';
                         <div><strong><?php echo htmlspecialchars($erro); ?></strong></div>
                     </div>
                 <?php endif; ?>
-
+//no form se estiver em "$modo_edição" criamos um "input type e name" para o post saber qual registro aualizar.
                 <form action="tela-cadastro-sensor.php" method="POST">
                     <?php if ($modoEdicao): ?>
                         <input type="hidden" name="id_sensor" value="<?php echo $id_sensor; ?>">
@@ -130,7 +132,7 @@ require_once __DIR__ . '/cabecalho.php';
                         <label for="nome_sensor" class="form-label fw-semibold">Nome do Sensor <span class="text-danger">*</span></label>
                         <input type="text" id="nome_sensor" name="nome_sensor" class="form-control form-control-lg" required placeholder="Ex: Sensor de Presença Trecho A" value="<?php echo htmlspecialchars($nome_sensor); ?>">
                     </div>
-
+//nos select usamos operadores ternários para marcar automaticamente a opção salva como selected, ai por fim, fechamos com rodape.php
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label for="identificacao" class="form-label fw-semibold">Identificação / Código <span class="text-danger">*</span></label>
